@@ -1,0 +1,1643 @@
+<!doctype html>
+<html lang="en" class="h-full">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YourVoice by The CSR Universe</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script src="/_sdk/element_sdk.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --color-background: #ffffff;
+            --color-surface: #f4f6f9;
+            --color-text: #1a202c;
+            --color-primary: #52C062;
+            --color-secondary: #ff6b35;
+            scroll-behavior: smooth;
+        }
+
+        .font-display {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        .font-body {
+            font-family: 'DM Sans', system-ui, sans-serif;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes pulse-glow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(82, 192, 98, 0.2);
+            }
+
+            50% {
+                box-shadow: 0 0 40px rgba(82, 192, 98, 0.4);
+            }
+        }
+
+        @keyframes gradient-shift {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        @keyframes slide-up {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes ripple {
+            0% {
+                transform: scale(1);
+                opacity: 0.4;
+            }
+
+            100% {
+                transform: scale(2.5);
+                opacity: 0;
+            }
+        }
+
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .animate-float-delay {
+            animation: float 6s ease-in-out infinite 2s;
+        }
+
+        .animate-pulse-glow {
+            animation: pulse-glow 3s ease-in-out infinite;
+        }
+
+        .animate-gradient {
+            background-size: 200% 200%;
+            animation: gradient-shift 8s ease infinite;
+        }
+
+        .animate-slide-up {
+            animation: slide-up 0.8s ease-out forwards;
+        }
+
+        /* Sticky Interpolated Card Transitions */
+        @keyframes card-entry {
+            0% {
+                opacity: 0;
+                transform: translate(var(--dx), var(--dy)) scale(0) rotate(-45deg);
+                filter: blur(15px);
+            }
+
+            60% {
+                opacity: 0.8;
+                transform: translate(calc(var(--dx) * 0.2), calc(var(--dy) * 0.2)) scale(0.7) rotate(-10deg);
+                filter: blur(5px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translate(0, 0) scale(1) rotate(0deg);
+                filter: blur(0);
+            }
+        }
+
+        .hero-card {
+            transition: transform 0.2s cubic-bezier(0.2, 1, 0.3, 1), opacity 0.2s ease-out;
+            opacity: 0;
+            pointer-events: none;
+            will-change: transform, opacity, filter;
+            animation: card-entry 1.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        /* Staggered Delays for 4 cards */
+        #heroCardsContainer .hero-card:nth-of-type(1) {
+            animation-delay: 1.2s;
+        }
+
+        #heroCardsContainer .hero-card:nth-of-type(2) {
+            animation-delay: 1.4s;
+        }
+
+        #heroCardsContainer .hero-card:nth-of-type(3) {
+            animation-delay: 1.6s;
+        }
+
+        #heroCardsContainer .hero-card:nth-of-type(4) {
+            animation-delay: 1.8s;
+        }
+
+        .card-tl-offset {
+            --dx: 160px;
+            --dy: 160px;
+        }
+
+        .card-tr-offset {
+            --dx: -160px;
+            --dy: 160px;
+        }
+
+        .card-bl-offset {
+            --dx: 160px;
+            --dy: -160px;
+        }
+
+        .card-br-offset {
+            --dx: -160px;
+            --dy: -160px;
+        }
+
+
+
+        .hero-gradient {
+            background: linear-gradient(135deg, #ffffff 0%, #f4f6f9 50%, #eef2f7 100%);
+        }
+
+        .accent-gradient {
+            background: linear-gradient(135deg, #52C062 0%, #45a051 50%, #52C062 100%);
+        }
+
+        .card-gradient {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.9) 0%, rgba(244, 246, 249, 0.8) 100%);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #52C062, #45a051, #3c8d47);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Continuous Slider Styles */
+        .slider-container {
+            overflow: hidden;
+            width: 100%;
+            padding: 2rem 0;
+            position: relative;
+        }
+
+        .slider-track {
+            display: flex;
+            width: max-content;
+            animation: marquee 40s linear infinite;
+        }
+
+        .slider-track:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes marquee {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .testimonial-card {
+            flex: 0 0 380px;
+            margin: 0 1rem;
+        }
+
+        /* Mind-Blowing CTA Styles */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7) !important;
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.3) !important;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            border-color: rgba(255, 255, 255, 0.5) !important;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.15) !important;
+            background: rgba(255, 255, 255, 0.8) !important;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            transform: rotate(45deg);
+            transition: all 0.7s ease;
+            pointer-events: none;
+        }
+
+        .glass-card:hover::before {
+            transform: rotate(45deg) translate(10%, 10%);
+        }
+
+        .float-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0);
+            }
+
+            50% {
+                transform: translateY(-10px) rotate(0.5deg);
+            }
+        }
+
+        .cta-icon-wrapper {
+            width: 80px;
+            height: 80px;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-icon-wrapper svg {
+            width: 40px;
+            height: 40px;
+        }
+
+        .glow-border {
+            position: relative;
+            z-index: 1;
+        }
+
+        .mesh-bg {
+            background-image:
+                radial-gradient(at 40% 20%, rgba(82, 192, 98, 0.08) 0px, transparent 50%),
+                radial-gradient(at 80% 0%, rgba(255, 107, 53, 0.05) 0px, transparent 50%),
+                radial-gradient(at 0% 50%, rgba(82, 192, 98, 0.05) 0px, transparent 50%),
+                radial-gradient(at 80% 50%, rgba(255, 107, 53, 0.04) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, rgba(82, 192, 98, 0.06) 0px, transparent 50%);
+        }
+
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-hover:hover {
+            background: #52C062 !important;
+            border-color: #52C062;
+            box-shadow: 0 25px 50px rgba(82, 192, 98, 0.3);
+        }
+
+        .card-hover:hover h3,
+        .card-hover:hover p,
+        .card-hover:hover span,
+        .card-hover:hover div,
+        .card-hover:hover li {
+            color: #ffffff !important;
+            opacity: 1 !important;
+        }
+
+        .card-hover:hover svg {
+            color: #ffffff !important;
+            fill: #ffffff !important;
+            stroke: #ffffff !important;
+            opacity: 1 !important;
+        }
+
+        .card-hover-secondary:hover {
+            background: var(--color-secondary) !important;
+            border-color: var(--color-secondary);
+            box-shadow: 0 25px 50px rgba(255, 107, 53, 0.3);
+        }
+
+        .card-hover-secondary:hover h2,
+        .card-hover-secondary:hover h3,
+        .card-hover-secondary:hover p,
+        .card-hover-secondary:hover span,
+        .card-hover-secondary:hover div {
+            color: #ffffff !important;
+            opacity: 1 !important;
+        }
+
+        .card-hover-secondary:hover svg {
+            color: #ffffff !important;
+            fill: #ffffff !important;
+            stroke: #ffffff !important;
+            opacity: 1 !important;
+        }
+
+        /* Shimmer Effect */
+        .shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .shimmer::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(to right,
+                    transparent 0%,
+                    rgba(255, 255, 255, 0.1) 45%,
+                    rgba(255, 255, 255, 0.2) 50%,
+                    rgba(255, 255, 255, 0.1) 55%,
+                    transparent 100%);
+            transform: rotate(30deg);
+            animation: shimmer 4s infinite;
+            pointer-events: none;
+        }
+
+        @keyframes shimmer {
+            0% {
+                transform: rotate(30deg) translateX(-100%);
+            }
+
+            100% {
+                transform: rotate(30deg) translateX(100%);
+            }
+        }
+
+        /* Premium Article Cards (Colorless Hover) */
+        .article-card {
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            background: #ffffff !important;
+            border: 1px solid #f1f5f9 !important;
+            scroll-snap-align: start;
+        }
+
+        .article-card:hover {
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.12) !important;
+            border-color: var(--color-primary) !important;
+        }
+
+        .article-image {
+            transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .card-hover:hover .border-t {
+            border-color: rgba(255, 255, 255, 0.3) !important;
+            opacity: 1 !important;
+        }
+
+        /* Ensure icon/emoji containers also look good on green */
+        .card-hover:hover div[style*="background"] {
+            background: rgba(255, 255, 255, 0.2) !important;
+        }
+
+        .btn-primary {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+
+        .btn-primary:hover::after {
+            transform: translateX(100%);
+        }
+
+        .scroll-indicator {
+            animation: float 2s ease-in-out infinite;
+        }
+
+        /* Carousel Navigation Buttons */
+        .carousel-btn {
+            background-color: #ffffff !important;
+            border: 2px solid var(--color-primary) !important;
+            color: var(--color-primary) !important;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .carousel-btn:active {
+            background-color: var(--color-primary) !important;
+            color: #ffffff !important;
+            transform: scale(0.95);
+        }
+
+        .carousel-btn svg {
+            stroke: currentColor;
+            transition: stroke 0.3s ease;
+        }
+
+        .carousel-btn:active svg {
+            stroke: #ffffff;
+        }
+
+        /* Premium CTA Scroll Animations */
+        @keyframes reveal-card-premium {
+            0% {
+                opacity: 0;
+                transform: translateY(60px) scale(0.9) rotateX(-10deg);
+                filter: brightness(0.5) blur(8px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1) rotateX(0);
+                filter: brightness(1) blur(0);
+            }
+        }
+
+        .cta-reveal-card {
+            opacity: 0;
+            will-change: transform, opacity, filter;
+        }
+
+        .cta-reveal-card.revealed {
+            animation: reveal-card-premium 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+    </style>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+    </style>
+    <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+</head>
+
+<body class="h-full font-body" style="background-color: var(--color-background); color: var(--color-text);">
+    <div id="app" class="h-full overflow-auto"><!-- Navigation -->
+        <nav class="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl bg-opacity-80 border-b border-gray-100"
+            style="background-color: rgba(255, 255, 255, 0.8); transform: translateZ(0);">
+            <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS3XB1S4IB_lptoy72r8heCRkUWa6KmUKDEZg&s"
+                        alt="Logo" class="h-14 w-auto rounded-lg">
+                </div>
+                <div class="hidden md:flex items-center gap-8"><a href="#features"
+                        class="text-sm font-medium opacity-80 hover:opacity-100 transition-opacity">Why Participate</a>
+                    <a href="#impact"
+                        class="text-sm font-medium opacity-80 hover:opacity-100 transition-opacity">Impact</a> <a
+                        href="#stories"
+                        class="text-sm font-medium opacity-80 hover:opacity-100 transition-opacity">Stories</a> <button
+                        class="px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 hover:scale-105"
+                        style="background-color: var(--color-primary); color: var(--color-background);"> Submit Story
+                    </button>
+                </div><button class="md:hidden p-2" onclick="toggleMobileMenu()">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6h16M4 12h16M4 18h16" />
+                    </svg></button>
+            </div>
+        </nav><!-- Mobile Menu -->
+        <div id="mobileMenu" class="fixed inset-0 z-40 hidden" style="background-color: rgba(255, 255, 255, 0.98);">
+            <div class="flex flex-col items-center justify-center h-full gap-8"><a href="#features"
+                    class="text-2xl font-display" onclick="toggleMobileMenu()">Why Participate</a> <a href="#impact"
+                    class="text-2xl font-display" onclick="toggleMobileMenu()">Impact</a> <a href="#stories"
+                    class="text-2xl font-display" onclick="toggleMobileMenu()">Stories</a> <button
+                    class="px-8 py-3 rounded-full font-semibold mt-4"
+                    style="background-color: var(--color-primary); color: var(--color-background);"
+                    onclick="toggleMobileMenu()"> Submit Story </button> <button class="absolute top-6 right-6"
+                    onclick="toggleMobileMenu()">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M6 18L18 6M6 6l12 12" />
+                    </svg></button>
+            </div>
+        </div><!-- Hero Section -->
+        <section id="hero" class="hero-gradient mesh-bg min-h-screen relative flex items-center pt-20">
+            <!-- Animated Background Elements -->
+            <div class="absolute inset-0 overflow-hidden pointer-events-none">
+                <div class="absolute top-20 left-10 w-72 h-72 rounded-full opacity-20 animate-float"
+                    style="background: radial-gradient(circle, var(--color-primary), transparent);"></div>
+                <div class="absolute bottom-20 right-10 w-96 h-96 rounded-full opacity-15 animate-float-delay"
+                    style="background: radial-gradient(circle, var(--color-secondary), transparent);"></div>
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full opacity-10"
+                    style="background: radial-gradient(circle, var(--color-primary), transparent);"></div>
+            </div>
+            <div class="max-w-7xl mx-auto px-6 py-16 relative z-10">
+                <div class="grid lg:grid-cols-2 gap-12 items-center"><!-- Hero Content -->
+                    <div class="animate-slide-up">
+                        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6"
+                            style="background-color: rgba(82, 192, 98, 0.1); border: 1px solid rgba(82, 192, 98, 0.2);">
+                            <span class="w-2 h-2 rounded-full animate-pulse"
+                                style="background-color: var(--color-primary);"></span> <span
+                                class="text-sm font-medium" style="color: var(--color-primary);">Now Accepting Impact
+                                Stories</span>
+                        </div>
+                        <h1 id="heroHeadline"
+                            class="font-display text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">Join
+                            <span class="text-gradient">YourVoice</span> — Amplify Your Impact Story, Lead the Change!
+                        </h1>
+                        <p id="heroSubheadline" class="text-lg md:text-xl opacity-80 mb-8 leading-relaxed">Are your
+                            social initiatives making a difference? Make your voice heard by peers, decision-makers, and
+                            changemakers across the globe.</p>
+                        <div class="flex flex-wrap gap-4 mb-12"><button id="primaryCta"
+                                class="btn-primary px-8 py-4 rounded-full font-bold text-lg transition-all duration-300 hover:scale-105 animate-pulse-glow"
+                                style="background-color: var(--color-primary); color: var(--color-background);"> 👉
+                                Submit Your Story Now </button> <button id="secondaryCta"
+                                class="px-8 py-4 rounded-full font-bold text-lg transition-all duration-300 hover:scale-105 border-2"
+                                style="border-color: var(--color-secondary); color: var(--color-secondary);"> 👉 Begin
+                                Your Impact Journey </button>
+                        </div><!-- Trust Indicators -->
+                        <div class="flex flex-wrap items-center gap-6">
+                            <div class="flex -space-x-3">
+                                <img src="https://img.icons8.com/?size=100&id=j2D-17SBxXAJ&format=png&color=000000"
+                                    alt="Earth" class="w-8 h-8 object-contain">
+                                <div class="w-10 h-10 rounded-full border-2 flex items-center justify-center text-sm"
+                                    style="background-color: var(--color-surface); border-color: var(--color-background);">
+                                    💡
+                                </div>
+                                <div class="w-10 h-10 rounded-full border-2 flex items-center justify-center text-sm"
+                                    style="background-color: var(--color-surface); border-color: var(--color-background);">
+                                    🤝
+                                </div>
+                                <div class="w-10 h-10 rounded-full border-2 flex items-center justify-center text-sm font-bold"
+                                    style="background-color: var(--color-primary); border-color: var(--color-background); color: var(--color-background);">
+                                    +
+                                </div>
+                            </div><span class="text-sm opacity-70">Join 500+ changemakers sharing their stories</span>
+                        </div>
+                    </div><!-- Hero Visual -->
+                    <div class="relative animate-slide-up" style="animation-delay: 0.3s;">
+                        <div id="heroCardsContainer" class="relative aspect-square max-w-lg mx-auto">
+                            <!-- Central Globe -->
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div class="w-64 h-64 rounded-full animate-gradient"
+                                    style="background: linear-gradient(135deg, var(--color-primary), var(--color-secondary), var(--color-primary)); opacity: 0.2;">
+                                </div>
+                            </div><!-- Floating Cards -->
+                            <div class="absolute top-8 left-0 hero-card card-tl-offset" style="max-width: 180px;">
+                                <div
+                                    class="p-4 rounded-2xl backdrop-blur-lg card-gradient border border-gray-100 shadow-2xl animate-float">
+                                    <div class="text-3xl mb-2">
+                                        📢
+                                    </div>
+                                    <div class="font-semibold text-sm">
+                                        Stories Published
+                                    </div>
+                                    <div class="text-2xl font-bold" style="color: var(--color-primary);">
+                                        1,200+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="absolute top-20 right-0 hero-card card-tr-offset" style="max-width: 180px;">
+                                <div
+                                    class="p-4 rounded-2xl backdrop-blur-lg card-gradient border border-gray-100 shadow-2xl animate-float-delay">
+                                    <div class="text-3xl mb-2">
+                                        <img src="https://img.icons8.com/?size=100&id=114436&format=png&color=000000"
+                                            alt="Global Connectivity" class="w-12 h-12 mx-auto object-contain">
+                                    </div>
+                                    <div class="font-semibold text-sm">
+                                        Global Reach
+                                    </div>
+                                    <div class="text-2xl font-bold" style="color: var(--color-secondary);">
+                                        50+ Countries
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="absolute bottom-20 left-8 hero-card card-bl-offset" style="max-width: 180px;">
+                                <div
+                                    class="p-4 rounded-2xl backdrop-blur-lg card-gradient border border-gray-100 shadow-2xl animate-float">
+                                    <div class="text-3xl mb-2">
+                                        🏆
+                                    </div>
+                                    <div class="font-semibold text-sm">
+                                        Event Features
+                                    </div>
+                                    <div class="text-2xl font-bold" style="color: var(--color-primary);">
+                                        100+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="absolute bottom-8 right-8 hero-card card-br-offset" style="max-width: 180px;">
+                                <div
+                                    class="p-4 rounded-2xl backdrop-blur-lg card-gradient border border-gray-100 shadow-2xl animate-float-delay">
+                                    <div class="text-3xl mb-2">
+                                        💬
+                                    </div>
+                                    <div class="font-semibold text-sm">
+                                        Industry Experts
+                                    </div>
+                                    <div class="text-2xl font-bold" style="color: var(--color-secondary);">
+                                        250+
+                                    </div>
+                                </div>
+                            </div><!-- Center Icon -->
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <img src="https://img.icons8.com/?size=100&id=j2D-17SBxXAJ&format=png&color=000000"
+                                    alt="Realistic Earth" class="w-32 h-32 object-contain animate-float"
+                                    style="filter: drop-shadow(0 0 20px rgba(82, 192, 98, 0.3));">
+                            </div>
+                        </div>
+                    </div>
+                </div><!-- Scroll Indicator -->
+                <div id="scrollIndicator"
+                    class="absolute bottom-8 left-1/2 -translate-x-1/2 transition-all duration-1000 ease-in-out">
+                    <div class="flex flex-col items-center gap-2 opacity-60 scroll-indicator">
+                        <span class="text-xs">Scroll to explore</span>
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section><!-- Why Participate Section -->
+        <section id="features" class="py-24 relative mesh-bg"
+            style="background-color: var(--color-background); content-visibility: auto; contain-intrinsic-size: 1px 500px;">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="text-center mb-16"><span
+                        class="inline-block px-4 py-2 rounded-full text-sm font-semibold mb-4"
+                        style="background-color: rgba(255, 107, 53, 0.15); color: var(--color-secondary);"> WHY
+                        PARTICIPATE </span>
+                    <h2 class="font-display text-3xl md:text-5xl font-bold mb-4">Unlock Your <span
+                            class="text-gradient">Impact Potential</span></h2>
+                    <p class="text-lg opacity-70 max-w-2xl mx-auto">Join a community of changemakers and gain
+                        unprecedented visibility for your social initiatives</p>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6"><!-- Feature Card 1 -->
+                    <div class="card-hover card-gradient rounded-3xl p-8 border border-gray-100 shadow-sm glow-border">
+                        <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-6"
+                            style="background: linear-gradient(135deg, rgba(82, 192, 98, 0.15), rgba(82, 192, 98, 0.05));">
+                            <svg class="w-8 h-8" style="color: var(--color-primary);" fill="currentColor"
+                                viewbox="0 0 24 24">
+                                <path
+                                    d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-display text-xl font-bold mb-3">Publish Your Story</h3>
+                        <p class="opacity-70 text-sm leading-relaxed">Send your case studies, research or personal
+                            narrative to a global CSR audience after expert editorial review.</p>
+                        <div class="mt-6 pt-6 border-t border-white/10"><span class="text-xs font-semibold"
+                                style="color: var(--color-primary);">✓ Editorial Quality Assured</span>
+                        </div>
+                    </div><!-- Feature Card 2 -->
+                    <div class="card-hover card-gradient rounded-3xl p-8 border border-gray-100 shadow-sm glow-border">
+                        <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-6"
+                            style="background: linear-gradient(135deg, rgba(255, 107, 53, 0.2), rgba(255, 107, 53, 0.1));">
+                            <svg class="w-8 h-8" style="color: var(--color-secondary);" fill="currentColor"
+                                viewbox="0 0 24 24">
+                                <path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-display text-xl font-bold mb-3">Social Media Spotlight</h3>
+                        <p class="opacity-70 text-sm leading-relaxed">Get featured posts on official LinkedIn &amp;
+                            digital channels — dramatically expand your professional network.</p>
+                        <div class="mt-6 pt-6 border-t border-white/10"><span class="text-xs font-semibold"
+                                style="color: var(--color-secondary);">✓ 50K+ LinkedIn Followers</span>
+                        </div>
+                    </div><!-- Feature Card 3 -->
+                    <div class="card-hover card-gradient rounded-3xl p-8 border border-gray-100 shadow-sm glow-border">
+                        <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-6"
+                            style="background: linear-gradient(135deg, rgba(82, 192, 98, 0.15), rgba(82, 192, 98, 0.05));">
+                            <svg class="w-8 h-8" style="color: var(--color-primary);" fill="currentColor"
+                                viewbox="0 0 24 24">
+                                <path
+                                    d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-display text-xl font-bold mb-3">Newsletter Feature</h3>
+                        <p class="opacity-70 text-sm leading-relaxed">Reach thousands of industry subscribers,
+                            stakeholders, and decision-makers through our curated newsletter.</p>
+                        <div class="mt-6 pt-6 border-t border-white/10"><span class="text-xs font-semibold"
+                                style="color: var(--color-primary);">✓ 25K+ Subscribers</span>
+                        </div>
+                    </div><!-- Feature Card 4 -->
+                    <div class="card-hover card-gradient rounded-3xl p-8 border border-gray-100 shadow-sm glow-border">
+                        <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-6"
+                            style="background: linear-gradient(135deg, rgba(255, 107, 53, 0.2), rgba(255, 107, 53, 0.1));">
+                            <svg class="w-8 h-8" style="color: var(--color-secondary);" fill="currentColor"
+                                viewbox="0 0 24 24">
+                                <path
+                                    d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-display text-xl font-bold mb-3">Speaking Slots</h3>
+                        <p class="opacity-70 text-sm leading-relaxed">Top stories may get invited to flagship CSR events
+                            like SICA &amp; CASCA — share your impact on stage.</p>
+                        <div class="mt-6 pt-6 border-t border-white/10"><span class="text-xs font-semibold"
+                                style="color: var(--color-secondary);">✓ Flagship Event Access</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section><!-- Impact Section -->
+        <section id="impact" class="py-24 relative overflow-hidden"
+            style="content-visibility: auto; contain-intrinsic-size: 1px 600px;">
+            <div class="absolute inset-0"
+                style="background: linear-gradient(180deg, #ffffff 0%, #f4f6f9 50%, #ffffff 100%);">
+            </div>
+            <div class="absolute inset-0 mesh-bg"></div>
+            <div class="max-w-7xl mx-auto px-6 relative z-10">
+                <div class="grid lg:grid-cols-2 gap-16 items-center">
+                    <div><span class="inline-block px-4 py-2 rounded-full text-sm font-semibold mb-4"
+                            style="background-color: rgba(0, 212, 170, 0.15); color: var(--color-primary);"> WHAT YOU
+                            GAIN </span>
+                        <h2 class="font-display text-3xl md:text-5xl font-bold mb-8">Create <span
+                                class="text-gradient">Ripple Effects</span> Across Communities</h2>
+                        <div class="space-y-6">
+                            <div class="flex gap-4 items-start p-4 rounded-2xl transition-all duration-300 hover:translate-x-2"
+                                style="background-color: rgba(0, 212, 170, 0.05);">
+                                <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0"
+                                    style="background-color: var(--color-primary);">
+                                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg mb-1">Amplify Your Cause</h4>
+                                    <p class="opacity-70 text-sm">Get your initiatives on a reputed platform trusted by
+                                        industry leaders</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4 items-start p-4 rounded-2xl transition-all duration-300 hover:translate-x-2"
+                                style="background-color: rgba(255, 107, 53, 0.05);">
+                                <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0"
+                                    style="background-color: var(--color-secondary);">
+                                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg mb-1">Inspire Others</h4>
+                                    <p class="opacity-70 text-sm">Share breakthrough lessons &amp; innovations that
+                                        drive change</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4 items-start p-4 rounded-2xl transition-all duration-300 hover:translate-x-2"
+                                style="background-color: rgba(0, 212, 170, 0.05);">
+                                <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0"
+                                    style="background-color: var(--color-primary);">
+                                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg mb-1">Build Credibility</h4>
+                                    <p class="opacity-70 text-sm">Unlock collaboration opportunities with verified
+                                        thought leaders</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4 items-start p-4 rounded-2xl transition-all duration-300 hover:translate-x-2"
+                                style="background-color: rgba(255, 107, 53, 0.05);">
+                                <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0"
+                                    style="background-color: var(--color-secondary);">
+                                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M13 10V3L4 14h7v7l9-11h-7z" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg mb-1">Shape Ripple Effects</h4>
+                                    <p class="opacity-70 text-sm">Your story can inspire change across communities
+                                        worldwide</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div><!-- Impact Stats -->
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="card-gradient rounded-3xl p-8 border border-gray-100 shadow-sm card-hover">
+                            <div class="text-5xl font-display font-bold mb-2" style="color: var(--color-primary);">
+                                50+
+                            </div>
+                            <div class="text-sm opacity-70">
+                                Countries Reached
+                            </div>
+                        </div>
+                        <div class="card-gradient rounded-3xl p-8 border border-gray-100 shadow-sm card-hover">
+                            <div class="text-5xl font-display font-bold mb-2" style="color: var(--color-secondary);">
+                                1M+
+                            </div>
+                            <div class="text-sm opacity-70">
+                                Lives Impacted
+                            </div>
+                        </div>
+                        <div class="card-gradient rounded-3xl p-8 border border-gray-100 shadow-sm card-hover">
+                            <div class="text-5xl font-display font-bold mb-2" style="color: var(--color-secondary);">
+                                500+
+                            </div>
+                            <div class="text-sm opacity-70">
+                                Stories Published
+                            </div>
+                        </div>
+                        <div class="card-gradient rounded-3xl p-8 border border-gray-100 shadow-sm card-hover">
+                            <div class="text-5xl font-display font-bold mb-2" style="color: var(--color-primary);">
+                                100+
+                            </div>
+                            <div class="text-sm opacity-70">
+                                Event Features
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section><!-- Testimonials Section -->
+        <section id="stories" class="py-24 relative mesh-bg"
+            style="background-color: var(--color-background); content-visibility: auto; contain-intrinsic-size: 1px 600px;">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="text-center mb-16"><span
+                        class="inline-block px-4 py-2 rounded-full text-sm font-semibold mb-4"
+                        style="background-color: rgba(82, 192, 98, 0.15); color: var(--color-primary);"> SUCCESS STORIES
+                    </span>
+                    <h2 class="font-display text-3xl md:text-5xl font-bold mb-4">Voices That <span
+                            class="text-gradient">Inspired Change</span></h2>
+                </div>
+                <div class="slider-container">
+                    <div class="slider-track">
+                        <!-- Originals (Testimonials 1, 2, 3) + New (4, 5, 6, 7) -->
+                        <!-- Testimonial 1 -->
+                        <div
+                            class="testimonial-card card-gradient rounded-3xl p-8 border border-gray-100 shadow-sm card-hover relative">
+                            <div class="absolute top-6 right-6 text-6xl opacity-10"
+                                style="color: var(--color-primary);">"</div>
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-14 h-14 rounded-full flex items-center justify-center text-2xl"
+                                    style="background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));">
+                                    🌱</div>
+                                <div>
+                                    <div class="font-bold">Priya Sharma</div>
+                                    <div class="text-sm opacity-60">Sustainability Lead, GreenTech</div>
+                                </div>
+                            </div>
+                            <p class="opacity-80 text-sm leading-relaxed mb-6">"Publishing on YourVoice opened doors I
+                                never imagined. Within weeks, I was invited to speak at SICA and connected with
+                                partners."</p>
+                            <div class="flex gap-1"><span style="color: var(--color-secondary);">★</span><span
+                                    style="color: var(--color-secondary);">★</span><span
+                                    style="color: var(--color-secondary);">★</span><span
+                                    style="color: var(--color-secondary);">★</span><span
+                                    style="color: var(--color-secondary);">★</span></div>
+                        </div>
+                        <!-- Testimonial 2 -->
+                        <div
+                            class="testimonial-card card-gradient rounded-3xl p-8 border border-gray-100 shadow-sm card-hover relative">
+                            <div class="absolute top-6 right-6 text-6xl opacity-10"
+                                style="color: var(--color-secondary);">"</div>
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-14 h-14 rounded-full flex items-center justify-center text-2xl"
+                                    style="background: linear-gradient(135deg, var(--color-secondary), var(--color-primary));">
+                                    🎯</div>
+                                <div>
+                                    <div class="font-bold">Rajesh Kumar</div>
+                                    <div class="text-sm opacity-60">CSR Director, Impact Foundation</div>
+                                </div>
+                            </div>
+                            <p class="opacity-80 text-sm leading-relaxed mb-6">"The platform's reach is incredible. Our
+                                rural education story reached stakeholders we'd been trying to connect with for years."
+                            </p>
+                            <div class="flex gap-1"><span style="color: var(--color-secondary);">★</span><span
+                                    style="color: var(--color-secondary);">★</span><span
+                                    style="color: var(--color-secondary);">★</span><span
+                                    style="color: var(--color-secondary);">★</span><span
+                                    style="color: var(--color-secondary);">★</span></div>
+                        </div>
+                        <!-- Testimonial 3 -->
+                        <div
+                            class="testimonial-card card-gradient rounded-3xl p-8 border border-gray-100 shadow-sm card-hover relative">
+                            <div class="absolute top-6 right-6 text-6xl opacity-10"
+                                style="color: var(--color-primary);">"</div>
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-14 h-14 rounded-full flex items-center justify-center text-2xl"
+                                    style="background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));">
+                                    💡</div>
+                                <div>
+                                    <div class="font-bold">Anita Desai</div>
+                                    <div class="text-sm opacity-60">Founder, WomenRise</div>
+                                </div>
+                            </div>
+                            <p class="opacity-80 text-sm leading-relaxed mb-6">"Seeing our initiative featured next to
+                                industry giants boosted our credibility overnight. It's the ultimate spotlight for
+                                changemakers."</p>
+                            <div class="flex gap-1"><span style="color: var(--color-secondary);">★</span><span
+                                    style="color: var(--color-secondary);">★</span><span
+                                    style="color: var(--color-secondary);">★</span><span
+                                    style="color: var(--color-secondary);">★</span><span
+                                    style="color: var(--color-secondary);">★</span></div>
+                        </div>
+                        <!-- Testimonial 4 (NEW) -->
+                        <div
+                            class="testimonial-card card-gradient rounded-3xl p-8 border border-gray-100 shadow-sm card-hover relative">
+                            <div class="absolute top-6 right-6 text-6xl opacity-10"
+                                style="color: var(--color-secondary);">"</div>
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-14 h-14 rounded-full flex items-center justify-center text-2xl"
+                                    style="background: linear-gradient(135deg, var(--color-secondary), var(--color-primary));">
+                                    💧</div>
+                                <div>
+                                    <div class="font-bold">Arjun Mehta</div>
+                                    <div class="text-sm opacity-60">Water Rights Advocate</div>
+                                </div>
+                            </div>
+                            <p class="opacity-80 text-sm leading-relaxed mb-6">"Our clean water project saw a 40%
+                                increase in volunteer signups after being featured. YourVoice is more than a
+                                platform—it's an accelerator."</p>
+                            <div class="flex gap-1"><span style="color: var(--color-secondary);">★</span><span
+                                    style="color: var(--color-secondary);">★</span><span
+                                    style="color: var(--color-secondary);">★</span><span
+                                    style="color: var(--color-secondary);">★</span><span
+                                    style="color: var(--color-secondary);">★</span></div>
+                        </div>
+                        <!-- Testimonial 5 (NEW) -->
+                        <div
+                            class="testimonial-card card-gradient rounded-3xl p-8 border border-gray-100 shadow-sm card-hover relative">
+                            <div class="absolute top-6 right-6 text-6xl opacity-10"
+                                style="color: var(--color-primary);">"</div>
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-14 h-14 rounded-full flex items-center justify-center text-2xl"
+                                    style="background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));">
+                                    📚</div>
+                                <div>
+                                    <div class="font-bold">Sarah Thompson</div>
+                                    <div class="text-sm opacity-60">EdTech Innovator</div>
+                                </div>
+                            </div>
+                            <p class="opacity-80 text-sm leading-relaxed mb-6">"The professional networking
+                                opportunities through the social media spotlight have been invaluable for our global
+                                expansion goals."</p>
+                            <div class="flex gap-1"><span style="color: var(--color-secondary);">★</span><span
+                                    style="color: var(--color-secondary);">★</span><span
+                                    style="color: var(--color-secondary);">★</span><span
+                                    style="color: var(--color-secondary);">★</span><span
+                                    style="color: var(--color-secondary);">★</span></div>
+                        </div>
+                        <!-- Testimonial 6 (NEW) -->
+                        <div
+                            class="testimonial-card card-gradient rounded-3xl p-8 border border-gray-100 shadow-sm card-hover relative">
+                            <div class="absolute top-6 right-6 text-6xl opacity-10"
+                                style="color: var(--color-secondary);">"</div>
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-14 h-14 rounded-full flex items-center justify-center text-2xl"
+                                    style="background: linear-gradient(135deg, var(--color-secondary), var(--color-primary));">
+                                    🏥</div>
+                                <div>
+                                    <div class="font-bold">Dr. Li Wei</div>
+                                    <div class="text-sm opacity-60">Healthcare Policy Analyst</div>
+                                </div>
+                            </div>
+                            <p class="opacity-80 text-sm leading-relaxed mb-6">"Sharing our data-driven health research
+                                here led to a direct partnership with a major foundation. Truly a catalyst for impact
+                                leaders."</p>
+                            <div class="flex gap-1"><span style="color: var(--color-secondary);">★</span><span
+                                    style="color: var(--color-secondary);">★</span><span
+                                    style="color: var(--color-secondary);">★</span><span
+                                    style="color: var(--color-secondary);">★</span><span
+                                    style="color: var(--color-secondary);">★</span></div>
+                        </div>
+                        <!-- Testimonial 7 (NEW) -->
+                        <div
+                            class="testimonial-card card-gradient rounded-3xl p-8 border border-gray-100 shadow-sm card-hover relative">
+                            <div class="absolute top-6 right-6 text-6xl opacity-10"
+                                style="color: var(--color-primary);">"</div>
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-14 h-14 rounded-full flex items-center justify-center text-2xl"
+                                    style="background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));">
+                                    🏘️</div>
+                                <div>
+                                    <div class="font-bold">Marcus Davies</div>
+                                    <div class="text-sm opacity-60">Urban Design Specialist</div>
+                                </div>
+                            </div>
+                            <p class="opacity-80 text-sm leading-relaxed mb-6">"YourVoice provided the visibility our
+                                urban renewal project needed to gain local government support. The impact has been
+                                phenomenal."</p>
+                            <div class="flex gap-1"><span style="color: var(--color-secondary);">★</span><span
+                                    style="color: var(--color-secondary);">★</span><span
+                                    style="color: var(--color-secondary);">★</span><span
+                                    style="color: var(--color-secondary);">★</span><span
+                                    style="color: var(--color-secondary);">★</span></div>
+                        </div>
+
+                        <!-- CLONE FOR INFINITE LOOP -->
+                        <div
+                            class="testimonial-card card-gradient rounded-3xl p-8 border border-gray-100 shadow-sm card-hover relative pointer-events-none">
+                            <div class="absolute top-6 right-6 text-6xl opacity-10"
+                                style="color: var(--color-primary);">"</div>
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-14 h-14 rounded-full flex items-center justify-center text-2xl"
+                                    style="background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));">
+                                    🌱</div>
+                                <div>
+                                    <div class="font-bold">Priya Sharma</div>
+                                    <div class="text-sm opacity-60">Sustainability Lead</div>
+                                </div>
+                            </div>
+                            <p class="opacity-80 text-sm leading-relaxed mb-6">"Publishing on YourVoice opened doors I
+                                never imagined. Within weeks, I was invited to speak at SICA."</p>
+                            <div class="flex gap-1"><span style="color: var(--color-secondary);">★</span><span
+                                    style="color: var(--color-secondary);">★</span><span
+                                    style="color: var(--color-secondary);">★</span><span
+                                    style="color: var(--color-secondary);">★</span><span
+                                    style="color: var(--color-secondary);">★</span></div>
+                        </div>
+                        <div
+                            class="testimonial-card card-gradient rounded-3xl p-8 border border-gray-100 shadow-sm card-hover relative pointer-events-none">
+                            <div class="absolute top-6 right-6 text-6xl opacity-10"
+                                style="color: var(--color-secondary);">"</div>
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-14 h-14 rounded-full flex items-center justify-center text-2xl"
+                                    style="background: linear-gradient(135deg, var(--color-secondary), var(--color-primary));">
+                                    🎯</div>
+                                <div>
+                                    <div class="font-bold">Rajesh Kumar</div>
+                                    <div class="text-sm opacity-60">CSR Director</div>
+                                </div>
+                            </div>
+                            <p class="opacity-80 text-sm leading-relaxed mb-6">"The platform's reach is incredible. Our
+                                rural education story reached stakeholders we'd been trying to connect with."</p>
+                            <div class="flex gap-1"><span style="color: var(--color-secondary);">★</span><span
+                                    style="color: var(--color-secondary);">★</span><span
+                                    style="color: var(--color-secondary);">★</span><span
+                                    style="color: var(--color-secondary);">★</span><span
+                                    style="color: var(--color-secondary);">★</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section> <!-- CTA Section -->
+        <section id="cta-section-wrapper" class="py-24 relative overflow-hidden">
+            <div class="absolute inset-0"
+                style="background: linear-gradient(135deg, var(--color-surface) 0%, var(--color-background) 100%);">
+            </div>
+            <div class="absolute inset-0 mesh-bg"></div>
+            <div class="max-w-5xl mx-auto px-6 relative z-10">
+                <div class="grid md:grid-cols-2 gap-10">
+                    <!-- CTA Block 1: Submit Story -->
+                    <div class="cta-reveal-card">
+                        <div class="glass-card float-animation rounded-[32px] p-12 shadow-2xl border-2"
+                            style="border-color: rgba(82, 192, 98, 0.3);">
+                            <div class="cta-icon-wrapper shadow-lg"
+                                style="background: linear-gradient(135deg, var(--color-primary), #45a051); box-shadow: 0 10px 30px rgba(82, 192, 98, 0.4);">
+                                <svg fill="none" stroke="white" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                </svg>
+                            </div>
+                            <h3 class="font-display text-3xl font-bold mb-5 leading-tight">Submit Your <span
+                                    class="text-gradient">Impact Story</span> Today</h3>
+                            <p class="text-lg opacity-70 mb-10">Share your journey, inspire millions, and join a global
+                                community of changemakers.</p>
+                            <button
+                                class="btn-primary w-full py-5 rounded-2xl font-bold text-xl transition-all duration-300 hover:scale-[1.02] shadow-xl group"
+                                style="background-color: var(--color-primary); color: white;">
+                                <span>Submit Now</span>
+                                <span class="inline-block transition-transform group-hover:translate-x-1 ml-2">→</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- CTA Block 2: Featured -->
+                    <div class="cta-reveal-card">
+                        <div class="glass-card float-animation rounded-[32px] p-12 shadow-2xl border-2"
+                            style="border-color: rgba(255, 107, 53, 0.3); animation-delay: -3s;">
+                            <div class="cta-icon-wrapper shadow-lg"
+                                style="background: linear-gradient(135deg, var(--color-secondary), #ff4d00); box-shadow: 0 10px 30px rgba(255, 107, 53, 0.4);">
+                                <svg fill="none" stroke="white" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" />
+                                </svg>
+                            </div>
+                            <h2 class="font-display text-3xl font-bold mb-5 leading-tight">Featured at <span
+                                    style="color: var(--color-secondary);">SICA or CASCA?</span></h2>
+                            <p class="text-lg opacity-70 mb-10">Outstanding stories get invited to speak at our flagship
+                                annual events worldwide.</p>
+                            <button
+                                class="btn-primary w-full py-5 rounded-2xl font-bold text-xl transition-all duration-300 hover:scale-[1.02] shadow-xl group"
+                                style="background-color: var(--color-secondary); color: white;">
+                                <span>Claim Your Spotlight</span>
+                                <span class="inline-block transition-transform group-hover:translate-x-1 ml-2">→</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Related Articles Carousel -->
+        <section class="py-16" style="background-color: var(--color-background);">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="flex items-center justify-between mb-10">
+                    <h3 class="font-display text-2xl font-bold">Related <span class="text-gradient">Articles</span></h3>
+                    <div class="flex gap-3">
+                        <button onclick="scrollCarousel(-1)"
+                            class="w-10 h-10 rounded-full flex items-center justify-center carousel-btn shadow-sm hover:translate-y-[-2px] hover:shadow-md"
+                            aria-label="Previous">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15 19l-7-7 7-7" />
+                            </svg>
+                        </button>
+                        <button onclick="scrollCarousel(1)"
+                            class="w-10 h-10 rounded-full flex items-center justify-center carousel-btn shadow-sm hover:translate-y-[-2px] hover:shadow-md"
+                            aria-label="Next">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 5l7 7-7 7" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div id="carousel" class="flex gap-6 overflow-x-auto pb-4 scroll-smooth"
+                    style="scrollbar-width: none; -ms-overflow-style: none; scroll-snap-type: x mandatory;">
+                    <!-- Article Card 1 -->
+                    <div class="flex-shrink-0 w-80 rounded-2xl overflow-hidden article-card shadow-sm">
+                        <div class="h-40 flex items-center justify-center article-image"
+                            style="background: linear-gradient(135deg, #6366f1, #a855f7);">
+                            <span class="text-6xl group-hover:scale-110 transition-transform">📢</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="text-xs font-semibold mb-2" style="color: #6366f1;">STRATEGY</div>
+                            <h4 class="font-bold mb-2">Maximum Impact: 2026 Guide</h4>
+                            <p class="text-sm opacity-60 mb-4">Master the art of storytelling to amplify your causes...
+                            </p>
+                            <a href="#" class="text-sm font-semibold hover:underline" style="color: #6366f1;">Read More
+                                →</a>
+                        </div>
+                    </div>
+
+                    <!-- Article Card 2 -->
+                    <div class="flex-shrink-0 w-80 rounded-2xl overflow-hidden article-card shadow-sm">
+                        <div class="h-40 flex items-center justify-center article-image"
+                            style="background: linear-gradient(135deg, #10b981, #3b82f6);">
+                            <span class="text-6xl">🌍</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="text-xs font-semibold mb-2" style="color: #10b981;">GLOBAL</div>
+                            <h4 class="font-bold mb-2">The Ripple Effect: Beyond Borders</h4>
+                            <p class="text-sm opacity-60 mb-4">How one story changed lives across three continents...
+                            </p>
+                            <a href="#" class="text-sm font-semibold hover:underline" style="color: #10b981;">Read More
+                                →</a>
+                        </div>
+                    </div>
+
+                    <!-- Article Card 3 -->
+                    <div class="flex-shrink-0 w-80 rounded-2xl overflow-hidden article-card shadow-sm">
+                        <div class="h-40 flex items-center justify-center article-image"
+                            style="background: linear-gradient(135deg, #f59e0b, #ef4444);">
+                            <span class="text-6xl">🤝</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="text-xs font-semibold mb-2" style="color: #f59e0b;">PARTNERSHIP</div>
+                            <h4 class="font-bold mb-2">Corporate & NGO Collaboration</h4>
+                            <p class="text-sm opacity-60 mb-4">Successful models for long-term social impact...</p>
+                            <a href="#" class="text-sm font-semibold hover:underline" style="color: #f59e0b;">Read More
+                                →</a>
+                        </div>
+                    </div>
+
+                    <!-- Article Card 4 -->
+                    <div class="flex-shrink-0 w-80 rounded-2xl overflow-hidden article-card shadow-sm">
+                        <div class="h-40 flex items-center justify-center article-image"
+                            style="background: linear-gradient(135deg, #ec4899, #8b5cf6);">
+                            <span class="text-6xl">📊</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="text-xs font-semibold mb-2" style="color: #ec4899;">REPORTS</div>
+                            <h4 class="font-bold mb-2">Metrics that Matter in 2026</h4>
+                            <p class="text-sm opacity-60 mb-4">Moving beyond traditional KPIs to deep impact data...</p>
+                            <a href="#" class="text-sm font-semibold hover:underline" style="color: #ec4899;">Read More
+                                →</a>
+                        </div>
+                    </div>
+
+                    <!-- Article Card 5 (NEW) -->
+                    <div class="flex-shrink-0 w-80 rounded-2xl overflow-hidden article-card shadow-sm">
+                        <div class="h-40 flex items-center justify-center article-image"
+                            style="background: linear-gradient(135deg, #06b6d4, #3b82f6);">
+                            <span class="text-6xl">🤖</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="text-xs font-semibold mb-2" style="color: #06b6d4;">TECHNOLOGY</div>
+                            <h4 class="font-bold mb-2">AI for Social Good</h4>
+                            <p class="text-sm opacity-60 mb-4">Leveraging artificial intelligence to solve community
+                                challenges...</p>
+                            <a href="#" class="text-sm font-semibold hover:underline" style="color: #06b6d4;">Read More
+                                →</a>
+                        </div>
+                    </div>
+
+                    <!-- Article Card 6 (NEW) -->
+                    <div class="flex-shrink-0 w-80 rounded-2xl overflow-hidden article-card shadow-sm">
+                        <div class="h-40 flex items-center justify-center article-image"
+                            style="background: linear-gradient(135deg, #14b8a6, #22c55e);">
+                            <span class="text-6xl">✊</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="text-xs font-semibold mb-2" style="color: #14b8a6;">ADVOCACY</div>
+                            <h4 class="font-bold mb-2">Advocacy in Action</h4>
+                            <p class="text-sm opacity-60 mb-4">How modern advocacy is driving legislative wins
+                                worldwide...</p>
+                            <a href="#" class="text-sm font-semibold hover:underline" style="color: #14b8a6;">Read More
+                                →</a>
+                        </div>
+                    </div>
+
+                    <!-- Article Card 7 (NEW) -->
+                    <div class="flex-shrink-0 w-80 rounded-2xl overflow-hidden article-card shadow-sm">
+                        <div class="h-40 flex items-center justify-center article-image"
+                            style="background: linear-gradient(135deg, #f97316, #fbbf24);">
+                            <span class="text-6xl">✨</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="text-xs font-semibold mb-2" style="color: #f97316;">YOUTH</div>
+                            <h4 class="font-bold mb-2">Next Gen Voices</h4>
+                            <p class="text-sm opacity-60 mb-4">Empowering young leaders to redefine the future of
+                                impact...</p>
+                            <a href="#" class="text-sm font-semibold hover:underline" style="color: #f97316;">Read More
+                                →</a>
+                        </div>
+                    </div>
+
+                    <!-- Article Card 8 (NEW) -->
+                    <div class="flex-shrink-0 w-80 rounded-2xl overflow-hidden article-card shadow-sm">
+                        <div class="h-40 flex items-center justify-center article-image"
+                            style="background: linear-gradient(135deg, #3b82f6, #6366f1);">
+                            <span class="text-6xl">🏔️</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="text-xs font-semibold mb-2" style="color: #3b82f6;">RESILIENCE</div>
+                            <h4 class="font-bold mb-2">Climate Resilience Stories</h4>
+                            <p class="text-sm opacity-60 mb-4">Communities adapting and thriving in shifting
+                                environments...</p>
+                            <a href="#" class="text-sm font-semibold hover:underline" style="color: #3b82f6;">Read More
+                                →</a>
+                        </div>
+                    </div>
+
+                    <!-- Article Card 9 (NEW) -->
+                    <div class="flex-shrink-0 w-80 rounded-2xl overflow-hidden article-card shadow-sm">
+                        <div class="h-40 flex items-center justify-center article-image"
+                            style="background: linear-gradient(135deg, #8b5cf6, #d946ef);">
+                            <span class="text-6xl">🎨</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="text-xs font-semibold mb-2" style="color: #8b5cf6;">CULTURE</div>
+                            <h4 class="font-bold mb-2">Art as a Catalyst</h4>
+                            <p class="text-sm opacity-60 mb-4">Using creativity and culture to bridge community
+                                divides...</p>
+                            <a href="#" class="text-sm font-semibold hover:underline" style="color: #8b5cf6;">Read More
+                                →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section><!-- Newsletter Section -->
+        <section class="py-16 relative" style="background-color: var(--color-surface);">
+            <div class="max-w-3xl mx-auto px-6 text-center">
+                <div class="text-5xl mb-6">
+                    📬
+                </div>
+                <h3 class="font-display text-3xl font-bold mb-4">Stay Updated with Impact News</h3>
+                <p class="opacity-70 mb-8">Join 25,000+ subscribers receiving weekly CSR insights and success stories
+                </p>
+                <form class="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto"
+                    onsubmit="event.preventDefault(); handleNewsletter();"><input type="email"
+                        placeholder="Enter your email" required
+                        class="flex-1 px-6 py-4 rounded-full font-medium focus:outline-none focus:ring-2"
+                        style="background-color: var(--color-background); color: var(--color-text);">
+                    <button type="submit"
+                        class="px-8 py-4 rounded-full font-bold transition-all duration-300 hover:scale-105"
+                        style="background-color: var(--color-primary); color: var(--color-background);"> Subscribe
+                    </button>
+                </form>
+                <p id="newsletterMessage" class="mt-4 text-sm hidden" style="color: var(--color-primary);"></p>
+            </div>
+        </section><!-- Footer -->
+        <footer class="py-16" style="background-color: var(--color-background);">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="grid md:grid-cols-4 gap-12 mb-12">
+                    <div class="md:col-span-2">
+                        <div class="flex items-center gap-3 mb-6">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS3XB1S4IB_lptoy72r8heCRkUWa6KmUKDEZg&s"
+                                alt="Logo" class="h-10 w-auto rounded-lg">
+                            <div><span class="font-display font-bold text-xl">YourVoice</span> <span
+                                    class="text-sm block opacity-60">by The CSR Universe</span>
+                            </div>
+                        </div>
+                        <p class="opacity-70 max-w-sm mb-6">Empowering changemakers to share their impact stories and
+                            inspire positive change across the globe.</p>
+                        <div class="flex gap-4"><a href="#"
+                                class="w-10 h-10 rounded-full flex items-center justify-center transition-all hover:scale-110"
+                                style="background-color: var(--color-surface);">
+                                <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+                                    <path
+                                        d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                                </svg></a> <a href="#"
+                                class="w-10 h-10 rounded-full flex items-center justify-center transition-all hover:scale-110"
+                                style="background-color: var(--color-surface);">
+                                <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+                                    <path
+                                        d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z" />
+                                </svg></a> <a href="#"
+                                class="w-10 h-10 rounded-full flex items-center justify-center transition-all hover:scale-110"
+                                style="background-color: var(--color-surface);">
+                                <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+                                    <path
+                                        d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z" />
+                                </svg></a> <a href="#"
+                                class="w-10 h-10 rounded-full flex items-center justify-center transition-all hover:scale-110"
+                                style="background-color: var(--color-surface);">
+                                <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+                                    <path
+                                        d="M10 15l5.19-3L10 9v6m11.56-7.83c.13.47.22 1.1.28 1.9.07.8.1 1.49.1 2.09L22 12c0 2.19-.16 3.8-.44 4.83-.25.9-.83 1.48-1.73 1.73-.47.13-1.33.22-2.65.28-1.3.07-2.49.1-3.59.1L12 19c-4.19 0-6.8-.16-7.83-.44-.9-.25-1.48-.83-1.73-1.73-.13-.47-.22-1.1-.28-1.9-.07-.8-.1-1.49-.1-2.09L2 12c0-2.19.16-3.8.44-4.83.25-.9.83-1.48 1.73-1.73.47-.13 1.33-.22 2.65-.28 1.3-.07 2.49-.1 3.59-.1L12 5c4.19 0 6.8.16 7.83.44.9.25 1.48.83 1.73 1.73z" />
+                                </svg></a>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="font-bold mb-6" style="color: var(--color-primary);">Quick Links</h4>
+                        <ul class="space-y-3">
+                            <li><a href="#" class="opacity-70 hover:opacity-100 transition-opacity">About Us</a></li>
+                            <li><a href="#" class="opacity-70 hover:opacity-100 transition-opacity">Submit Story</a>
+                            </li>
+                            <li><a href="#" class="opacity-70 hover:opacity-100 transition-opacity">Events</a></li>
+                            <li><a href="#" class="opacity-70 hover:opacity-100 transition-opacity">Newsletter</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-bold mb-6" style="color: var(--color-secondary);">Contact</h4>
+                        <ul class="space-y-3">
+                            <li class="opacity-70">info@thecsruniverse.com</li>
+                            <li class="opacity-70">+91 98765 43210</li>
+                            <li><a href="#" class="opacity-70 hover:opacity-100 transition-opacity">Privacy Policy</a>
+                            </li>
+                            <li><a href="#" class="opacity-70 hover:opacity-100 transition-opacity">Terms of Service</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4">
+                    <p class="text-sm opacity-60">© 2024 The CSR Universe. All rights reserved.</p>
+                    <p class="text-sm opacity-60">Amplifying Impact Stories Worldwide 🌍</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+    <script>
+        // Default configuration
+        const defaultConfig = {
+            background_color: '#ffffff',
+            surface_color: '#f4f6f9',
+            text_color: '#1a202c',
+            primary_color: '#52C062',
+            secondary_color: '#ff6b35',
+            font_family: 'DM Sans',
+            font_size: 16,
+            hero_headline: 'Join YourVoice — Amplify Your Impact Story, Lead the Change!',
+            hero_subheadline: 'Are your social initiatives making a difference? Make your voice heard by peers, decision-makers, and changemakers across the globe.',
+            primary_cta_text: '👉 Submit Your Story Now',
+            secondary_cta_text: '👉 Begin Your Impact Journey'
+        };
+
+        // Initialize Element SDK
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange: async (config) => {
+                    // Update CSS custom properties
+                    document.documentElement.style.setProperty('--color-background', config.background_color || defaultConfig.background_color);
+                    document.documentElement.style.setProperty('--color-surface', config.surface_color || defaultConfig.surface_color);
+                    document.documentElement.style.setProperty('--color-text', config.text_color || defaultConfig.text_color);
+                    document.documentElement.style.setProperty('--color-primary', config.primary_color || defaultConfig.primary_color);
+                    document.documentElement.style.setProperty('--color-secondary', config.secondary_color || defaultConfig.secondary_color);
+
+                    // Update fonts
+                    const fontFamily = config.font_family || defaultConfig.font_family;
+                    const fontSize = config.font_size || defaultConfig.font_size;
+                    document.body.style.fontFamily = `${fontFamily}, system-ui, sans-serif`;
+                    document.body.style.fontSize = `${fontSize}px`;
+
+                    // Update text content
+                    const heroHeadline = document.getElementById('heroHeadline');
+                    if (heroHeadline) {
+                        heroHeadline.innerHTML = (config.hero_headline || defaultConfig.hero_headline).replace('YourVoice', '<span class="text-gradient">YourVoice</span>');
+                    }
+
+                    const heroSubheadline = document.getElementById('heroSubheadline');
+                    if (heroSubheadline) {
+                        heroSubheadline.textContent = config.hero_subheadline || defaultConfig.hero_subheadline;
+                    }
+
+                    const primaryCta = document.getElementById('primaryCta');
+                    if (primaryCta) {
+                        primaryCta.textContent = config.primary_cta_text || defaultConfig.primary_cta_text;
+                    }
+
+                    const secondaryCta = document.getElementById('secondaryCta');
+                    if (secondaryCta) {
+                        secondaryCta.textContent = config.secondary_cta_text || defaultConfig.secondary_cta_text;
+                    }
+                },
+                mapToCapabilities: (config) => ({
+                    recolorables: [
+                        {
+                            get: () => config.background_color || defaultConfig.background_color,
+                            set: (value) => { config.background_color = value; window.elementSdk.setConfig({ background_color: value }); }
+                        },
+                        {
+                            get: () => config.surface_color || defaultConfig.surface_color,
+                            set: (value) => { config.surface_color = value; window.elementSdk.setConfig({ surface_color: value }); }
+                        },
+                        {
+                            get: () => config.text_color || defaultConfig.text_color,
+                            set: (value) => { config.text_color = value; window.elementSdk.setConfig({ text_color: value }); }
+                        },
+                        {
+                            get: () => config.primary_color || defaultConfig.primary_color,
+                            set: (value) => { config.primary_color = value; window.elementSdk.setConfig({ primary_color: value }); }
+                        },
+                        {
+                            get: () => config.secondary_color || defaultConfig.secondary_color,
+                            set: (value) => { config.secondary_color = value; window.elementSdk.setConfig({ secondary_color: value }); }
+                        }
+                    ],
+                    borderables: [],
+                    fontEditable: {
+                        get: () => config.font_family || defaultConfig.font_family,
+                        set: (value) => { config.font_family = value; window.elementSdk.setConfig({ font_family: value }); }
+                    },
+                    fontSizeable: {
+                        get: () => config.font_size || defaultConfig.font_size,
+                        set: (value) => { config.font_size = value; window.elementSdk.setConfig({ font_size: value }); }
+                    }
+                }),
+                mapToEditPanelValues: (config) => new Map([
+                    ['hero_headline', config.hero_headline || defaultConfig.hero_headline],
+                    ['hero_subheadline', config.hero_subheadline || defaultConfig.hero_subheadline],
+                    ['primary_cta_text', config.primary_cta_text || defaultConfig.primary_cta_text],
+                    ['secondary_cta_text', config.secondary_cta_text || defaultConfig.secondary_cta_text]
+                ])
+            });
+        }
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Carousel scroll
+        function scrollCarousel(direction) {
+            const carousel = document.getElementById('carousel');
+            const firstCard = carousel.querySelector('.article-card');
+            if (!firstCard) return;
+
+            const cardWidth = firstCard.offsetWidth;
+            const gap = 24; // gap-6 in Tailwind is 1.5rem = 24px
+            const scrollAmount = cardWidth + gap;
+
+            carousel.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
+        }
+
+        // Newsletter handler
+        function handleNewsletter() {
+            const messageEl = document.getElementById('newsletterMessage');
+            messageEl.textContent = '✓ Thank you for subscribing! Check your inbox for confirmation.';
+            messageEl.classList.remove('hidden');
+            setTimeout(() => {
+                messageEl.classList.add('hidden');
+            }, 5000);
+        }
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    requestAnimationFrame(() => {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    });
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.card-hover').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+            observer.observe(card);
+        });
+
+        // CTA Section Staggered Reveal
+        const ctaPanelObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const revealCards = entry.target.querySelectorAll('.cta-reveal-card');
+                    revealCards.forEach((card, index) => {
+                        setTimeout(() => {
+                            card.classList.add('revealed');
+                        }, index * 300);
+                    });
+                    ctaPanelObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.2 });
+
+        const ctaPanel = document.querySelector('#cta-section-wrapper');
+        if (ctaPanel) ctaPanelObserver.observe(ctaPanel);
+
+
+        // Dynamic Scroll Indicator Visibility (Premium UX)
+        window.addEventListener('scroll', () => {
+            const indicator = document.getElementById('scrollIndicator');
+            if (!indicator) return;
+
+            const scrollPos = window.scrollY;
+            if (scrollPos > 20) {
+                indicator.style.opacity = '0';
+                indicator.style.transform = 'translate(-50%, -40px)';
+                indicator.style.pointerEvents = 'none';
+            } else {
+                indicator.style.opacity = '1';
+                indicator.style.transform = 'translate(-50%, 0)';
+                indicator.style.pointerEvents = 'auto';
+            }
+
+            // Scroll-Linked (Sticky) Hero Card Interpolation
+            const cards = document.querySelectorAll('.hero-card');
+            const endTrigger = 200; // Recalibrated: Fully hidden at 200px scroll
+
+            cards.forEach((card, index) => {
+                const staggerOffset = index * 0.1;
+                let ratio = Math.max(0, Math.min(1, (scrollPos / endTrigger)));
+
+                // Fine-tune the staggered emergence/retraction
+                const adjustedRatio = Math.max(0, Math.min(1, (ratio - staggerOffset) / (1 - staggerOffset)));
+
+                const opacity = 1 - (adjustedRatio * 1.2); // Fade out slightly faster
+                const scale = 1 - (adjustedRatio * 0.4);
+
+                // Get pre-defined offsets from CSS variables
+                const style = getComputedStyle(card);
+                const dx = parseFloat(style.getPropertyValue('--dx')) || 0;
+                const dy = parseFloat(style.getPropertyValue('--dy')) || 0;
+
+                card.style.opacity = Math.max(0, opacity);
+                card.style.transform = `translate(${dx * adjustedRatio}px, ${dy * adjustedRatio}px) scale(${scale})`;
+                card.style.pointerEvents = opacity > 0 ? 'auto' : 'none';
+            });
+        });
+    </script>
+    <script>(function () { function c() { var b = a.contentDocument || a.contentWindow.document; if (b) { var d = b.createElement('script'); d.innerHTML = "window.__CF$cv$params={r:'9d1ea8bd037aa756',t:'MTc3MTc2NTE1MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);"; b.getElementsByTagName('head')[0].appendChild(d) } } if (document.body) { var a = document.createElement('iframe'); a.height = 1; a.width = 1; a.style.position = 'absolute'; a.style.top = 0; a.style.left = 0; a.style.border = 'none'; a.style.visibility = 'hidden'; document.body.appendChild(a); if ('loading' !== document.readyState) c(); else if (window.addEventListener) document.addEventListener('DOMContentLoaded', c); else { var e = document.onreadystatechange || function () { }; document.onreadystatechange = function (b) { e(b); 'loading' !== document.readyState && (document.onreadystatechange = e, c()) } } } })();</script>
+</body>
+
+</html>
